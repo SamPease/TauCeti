@@ -133,7 +133,7 @@ private def averageOverPK (hP : IsClosed (P : Set G)) (f : C(↥K, ℂ)) :
       (fun m : ↥(P.subgroupOf K) ↦ f ((m : ↥K)⁻¹ * k)) m₀⁻¹
     simpa [mul_inv_rev, mul_assoc] using hinv⟩
 
-private theorem denseRange_invContinuousToLp [T2Space G] (hP : IsClosed (P : Set G)) :
+private theorem denseRange_invContinuousToLp (hP : IsClosed (P : Set G)) :
     DenseRange (invContinuousToLp P K) := by
   have : CompactSpace ↥(P.subgroupOf K) :=
     isCompact_iff_compactSpace.mp (hP.preimage continuous_subtypeVal).isCompact
@@ -344,7 +344,6 @@ def trivialNormalizedInductionSphericalVector : P.trivialNormalizedInductionSpac
   invContinuousToLp P K ⟨ContinuousMap.const ↥K (1 : ℂ), fun _ _ ↦ rfl⟩
 
 /-- `‖e_K‖ = 1`. -/
-@[simp]
 theorem norm_trivialNormalizedInductionSphericalVector :
     ‖P.trivialNormalizedInductionSphericalVector K‖ = 1 := by
   change ‖ContinuousMap.toLp 2 (TauCeti.haarProb ↥K) ℂ (ContinuousMap.const ↥K (1 : ℂ))‖ = 1
